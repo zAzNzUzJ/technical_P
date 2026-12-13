@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- title, description, -->
 <title>Anuj Marudachalam | Project Engineer</title>
 <meta name="description" content="HPC Engineer : Design, deploy, configure, and troubleshoot HPC infrastructure, custom Linux environments">
-<meta property="og:title" content="anuj_m | ">
-<meta property="og:description" content="HPC engineer building cluster provisioning, Slurm, InfiniBand,virtualization, monitoring, and emerging AI infrastructure technologies">
+<meta property="og:title" content="Anuj Marudachalam | HPC Engineer">
+<meta property="og:description" content="HPC engineer building cluster provisioning, Slurm, InfiniBand, virtualization, monitoring, and emerging AI infrastructure technologies">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,6 +90,8 @@ section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:.9rem 1rem;background:var(--surface);border-left:3px solid var(--accent)}
 .facts dt{font-size:.85rem;color:var(--muted)}
 .facts dd{margin:.1rem 0 0;font-family:var(--mono);font-size:.88rem}
+.proj ul{margin:.9rem 0 0;padding-left:1.1rem}
+.proj li{margin:.3rem 0}
 
 /* experience timeline */
 .role{position:relative;padding:0 0 2rem 1.6rem;border-left:2px solid var(--line)}
@@ -170,12 +171,12 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Anuj M    ~   Project Engineer (High Perfomance Computing)</a>
+    <a class="brand" href="#top">Anuj M ~ Project Engineer (High Performance Computing)</a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#talks">Events</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -185,11 +186,10 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
 
 <main id="main">
 
-<!-- HERO. EDIT: your name, one-line summary, and the squeue "jobs" (your current focus areas) -->
 <div class="hero" id="top">
   <div class="wrap">
     <div>
-      <h2>Anuj Marudachalam </h2>
+      <h1>Anuj Marudachalam</h1>
       <p class="lede">HPC Engineer with hands-on experience in Linux systems engineering, High Performance Computing infrastructure, custom OS development, and cluster deployment. Experienced in building, configuring, troubleshooting, and integrating compute environments using SLURM, Kubernetes, Linux, and infrastructure automation technologies.</p>
       <div class="actions">
         <a class="btn primary" href="#projects">See projects</a>
@@ -201,12 +201,13 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
 <pre><span class="p">$</span> whoami
 anuj_m
 
-<span class="p">$</span> sinfo 
-<span class="hd">PARTITION  AVAIL   TIMELIMIT   NODES    STATE    NODELIST</span>
-Standard*  up      infinite      1     <span class="r">idle</span>   PS-BOSS-OS
-gpu        up      4-00:00:00    3     <span class="r">resv</span>   rtx[4000,4500,5000]
-cpu        up      4-00:00:00    5     <span class="r">idle</span>   cn[2-6]
-cpu        up      4-00:00:00    1     <span class="r">down*</span>   cn01
+<span class="p">$</span> sinfo
+<span class="hd">PARTITION  AVAIL  TIMELIMIT  NODES  STATE  NODELIST</span>
+standard*  up     infinite     1     <span class="r">idle</span>   PS-BOSS-OS
+gpu        up     4-00:00:00   3     <span class="r">resv</span>   rtx[4000,4500,5000]
+cpu        up     4-00:00:00   5     <span class="r">idle</span>   cn[2-6]
+cpu        up     4-00:00:00   1     <span class="pd">down*</span>  cn01
+</pre>
     </div>
   </div>
 </div>
@@ -217,127 +218,108 @@ cpu        up      4-00:00:00    1     <span class="r">down*</span>   cn01
     <div>
       <p class="sec-intro">Work on system integration, workload scheduling, cluster provisioning, virtualization, monitoring, and emerging AI infrastructure technologies.</p>
       <dl class="skills">
-       <!-- <div><dt>Parallel programming</dt><dd>MPI (OpenMPI, MPICH), OpenMP, CUDA, HIP/ROCm, OpenACC, Kokkos</dd></div> -->
-        <div><dt>HPC & Cluster Management</dt><dd>Slurm (fairshare, QOS, accounting),Munge, Slinky SLURM Operator, SLURM Bridge</dd></div> 
-        <div><dt>Linux Systems Engineering</dt><dd>	Rocky Linux, AlmaLinux, RHEL, Ubuntu, Debian, Linux From Scratch (LFS), PS-BOSS-OS</dd></div> 
-        <div><dt>Cluster Provisioning</dt><dd>PXE Boot, DHCP, DNS, TFTP, xCAT</dd></div> 
-        <div><dt>Virtualization</dt><dd>Proxmox VE, VMware</dd></div> 
-        <div><dt>VR & Graphics Computing</dt><dd>OpenXR, SteamVR, Blender VR</dd></div>
-        <!-- <div><dt>Software environments</dt><dd>Spack, EasyBuild, Lmod, Apptainer/Singularity</dd></div> -->
-        <div><dt>Storage</dt><dd>Lustre, NFS, RAID,</dd></div>
-        <div><dt>Monitoring </dt><dd>Prometheus, Grafana, Node Exporter</dd></div>
-        <div><dt>Version Control & Documentation</dt><dd>Git, GitHub, MkDocs</dd></div>
-        <div><dt>Languages</dt><dd>C/C++,Python, Bash</dd></div>
+        <div><dt>HPC &amp; Cluster Management</dt><dd>Slurm (fairshare, QOS, accounting), Munge, Slinky SLURM Operator, SLURM Bridge</dd></div>
+        <div><dt>Linux Systems Engineering</dt><dd>Rocky Linux, AlmaLinux, RHEL, Ubuntu, Debian, Linux From Scratch (LFS), PS-BOSS-OS</dd></div>
+        <div><dt>Cluster Provisioning</dt><dd>PXE Boot, DHCP, DNS, TFTP, xCAT</dd></div>
+        <div><dt>Virtualization</dt><dd>Proxmox VE, VMware</dd></div>
+        <div><dt>VR &amp; Graphics Computing</dt><dd>OpenXR, SteamVR, Blender VR</dd></div>
+        <div><dt>Storage</dt><dd>Lustre, NFS, RAID</dd></div>
+        <div><dt>Monitoring</dt><dd>Prometheus, Grafana, Node Exporter</dd></div>
+        <div><dt>Version Control &amp; Documentation</dt><dd>Git, GitHub, MkDocs</dd></div>
+        <div><dt>Languages</dt><dd>C/C++, Python, Bash</dd></div>
       </dl>
     </div>
   </div>
 </section>
-
-
 
 <section id="experience">
   <div class="wrap sec">
     <h2>Experience</h2>
     <div>
       <div class="role">
-        <h3>Project Engineer [ Center For Development of Advanced Computing ] </h3>
-        <p class="when"> Pune, India | 2024 to present</p>
+        <h3>Project Engineer, [Center for Development of Advanced Computing]</h3>
+        <p class="when">Pune, India | 2024 to present</p>
         <ul>
-          <li> $ Deployed and configured 80+ PARAM Shavak systems across AI, HPC, and Quantum simulation variants. </li>
-          <li> $ Developed custom Linux operating systems using Linux From Scratch (LFS), including toolchain compilation, kernel configuration, GUI integration, and system services.</li>
-          <li> $ Configured SLURM workload scheduling, compute-node management, resource allocation, and cluster services</li>
-          <li> $ Implemented a hybrid scheduling test environment using the Slinky SLURM Operator and SLURM Bridge.</li>
-          <li> $ Configured Prometheus and Grafana for infrastructure monitoring and cluster resource visualization.</li>
-          <li> $ Deployed and managed Linux virtual machines using Proxmox and VMware for infrastructure testing and development.</li>
-          <li> $ Performed hardware/software validation and investigated Linux boot, storage, networking, GPU, and system stability issues.</li>
-          <li> $ Configured and tested Linux-based VR environments using OpenXR, SteamVR, and Blender VR.</li>
-
-
+          <li>Deployed and configured 80+ PARAM Shavak systems across AI, HPC, and Quantum simulation variants.</li>
+          <li>Developed custom Linux operating systems using Linux From Scratch (LFS), including toolchain compilation, kernel configuration, GUI integration, and system services.</li>
+          <li>Configured SLURM workload scheduling, compute-node management, resource allocation, and cluster services.</li>
+          <li>Implemented a hybrid scheduling test environment using the Slinky SLURM Operator and SLURM Bridge.</li>
+          <li>Configured Prometheus and Grafana for infrastructure monitoring and cluster resource visualization.</li>
+          <li>Deployed and managed Linux virtual machines using Proxmox and VMware for infrastructure testing and development.</li>
+          <li>Performed hardware/software validation and investigated Linux boot, storage, networking, GPU, and system stability issues.</li>
+          <li>Configured and tested Linux-based VR environments using OpenXR, SteamVR, and Blender VR.</li>
         </ul>
       </div>
       <div class="role">
-        <h3>Associate Software Engineer, [Sieva solutions]</h3>
+        <h3>Associate Software Engineer, [Sieva Solutions]</h3>
         <p class="when">Feb-2023 to May-2023</p>
         <ul>
-          <li>Worked as a PHP Software Developer; performed web-testing for the Electronic Logging Device (ELD) project and integrated
-PostgreSQL database management.</li>
+          <li>Worked as a PHP Software Developer; performed web-testing for the Electronic Logging Device (ELD) project and integrated PostgreSQL database management.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-
 <section id="projects">
   <div class="wrap sec">
     <h2>Projects</h2>
     <div>
-      <p class="sec-intro">PARAM SHAVAK 2.0 - "Supercomputing Solution in a Box"  </p>
+      <p class="sec-intro">PARAM SHAVAK 2.0 — "Supercomputing Solution in a Box"</p>
 
       <article class="proj">
-        <h3><a href="https://www.cdac.in/index.aspx?id=hpc_ss_param_shavak"> PARAM SHAVAK 2.0  </a></h3>
-        <p>Integration, validation and large-scale deployment of PARAM Shavak, C-DAC's indigenous desktop
-supercomputer, across its AI, HPC and Quantum simulation variants.</p>
+        <h3><a href="https://www.cdac.in/index.aspx?id=hpc_ss_param_shavak">PARAM SHAVAK 2.0</a></h3>
+        <p>Integration, validation and large-scale deployment of PARAM Shavak, C-DAC's indigenous desktop supercomputer, across its AI, HPC and Quantum simulation variants.</p>
         <dl class="facts">
-          <div><dt>DEPLOYED</dt><dd> 80+ PARAMSHAVAK servers </dd></div>
-          <div><dt>Stack</dt><dd>HPC,AI,QUANTUM</dd></div>
+          <div><dt>Deployed</dt><dd>80+ PARAM Shavak servers</dd></div>
+          <div><dt>Stack</dt><dd>HPC, AI, Quantum</dd></div>
         </dl>
         <ul>
-          <li> Configured and integrated custom Linux environments, storage and networking on PARAM Shavak
-servers.</li>
-<li> Configured and integrated custom Linux environments, storage and networking on PARAM Shavak
-servers.</li>
-<li>Verified hardware detection and health: CPU, memory, storage, network interfaces and GPU.</li>
-<li>Validated hardware/software compatibility of the custom OS image on the PARAM Shavak 2.0
-configuration</li>
-<li>Installed and tested  GPU drivers, CUDA toolkit application , with a basic runs on the system.</li>
-<li>Installed and configured Slurm (controller and compute daemons) with Munge authentication.</li>
+          <li>Configured custom Linux environments, storage, networking, GPU/CUDA and Slurm on every deployed system.</li>
+          <li>Verified hardware health and validated hardware/software compatibility of the custom OS image.</li>
         </ul>
         <h4><a href="https://cdac-paramshavak.github.io/Paramshavak-UserManual/">Param Shavak User Manual</a></h4>
-
-
       </article>
 
       <article class="proj">
-        <h3><a href=" ">PS-BOSS – Custom RHEL-based OS for PARAM Shavak </a></h3>
-        <p>Development of a custom, RHEL-compatible operating system for the PARAM Shavak desktop HPC system,
-starting from a Linux From Scratch (LFS) build and moving to customization for production use</p>
+        <h3>PS-BOSS – Custom RHEL-based OS for PARAM Shavak</h3>
+        <p>Development of a custom, RHEL-compatible operating system for the PARAM Shavak desktop HPC system, starting from a Linux From Scratch (LFS) build and moving to customization for production use.</p>
         <dl class="facts">
-          <div><dt>PS-BOSS</dt><dd>PARAM SHAVAK - BHARAT OPERATING SYSTEM SOLUTIONS</dd></div>
-          <div><dt>Tech used:</dt><dd> Linux From Scratch, AlmaLinux / Rocky Linux, RPM-based tooling, Bash, Kernel build, KDE & XFCE desktop environment</dd></div>
-          <div><dt> OS - developed and deployed only for Param Shavak servers </dt><dd>  </dd></div>
-
+          <div><dt>PS-BOSS</dt><dd>PARAM Shavak — Bharat Operating System Solutions</dd></div>
+          <div><dt>Tech used</dt><dd>LFS, AlmaLinux / Rocky Linux, RPM tooling, Bash, Kernel build, KDE &amp; XFCE</dd></div>
+          <div><dt>Availability</dt><dd>Deployed only for PARAM Shavak servers</dd></div>
         </dl>
         <ul>
-          <li> Built a complete Linux operating system from source using LFS: full toolchain, kernel compilation,
-graphical environment, system services, storage and networking.
-          </li>
-          <li>Troubleshot low-level boot and package issues during the from-source build</li>
-          <li>Resolved GUI and graphical-environment issues on the custom OS.</li>
-          <li>Presented the work as a poster, “Bharat Operating System Solutions (BOSS) for PARAM Shavak Desktop
-HPC System”, at Supercomputing India 2025 (SCI 2025).</li>
-      </ul>
+          <li>Built a complete Linux operating system from source: toolchain, kernel, graphical environment, services, storage and networking.</li>
+          <li>Troubleshot low-level boot, package and GUI issues during the from-source build.</li>
+          <li>Presented as a poster at Supercomputing India 2025 (SCI 2025).</li>
+        </ul>
       </article>
 
-       <article class="proj">
-        <h3><a href=" AI_Factory_slinky.html"> AI Factory – SLINKY (Kubernetes + Slurm) Setup</a></h3>
-        <p>Study and prototype of AI Factory infrastructure, with a hybrid scheduling model that lets Kubernetes and
-Slurm share the same compute.</p>
+      <article class="proj">
+        <h3><a href="AI_Factory_slinky.html">AI Factory – SLINKY (Kubernetes + Slurm) Setup</a></h3>
+        <p>Study and prototype of AI Factory infrastructure, with a hybrid scheduling model that lets Kubernetes and Slurm share the same compute.</p>
         <dl class="facts">
-          <div><dt>Slinky - schemd</dt><dd>Slurm
-Operator & Slurm Bridge </dd></div>
-          <div><dt>Stack</dt><dd>HPC,AI,QUANTUM</dd></div>
+          <div><dt>Slinky — schedmd</dt><dd>Slurm Operator &amp; Slurm Bridge</dd></div>
+          <div><dt>Stack</dt><dd>Kubernetes, Slurm, GPU servers</dd></div>
         </dl>
+        <ul>
+          <li>Implemented a Kubernetes + Slurm scheduling architecture on a test server bed using the Slinky Slurm Operator and Slurm Bridge.</li>
+          <li>Explored AI Factory and GPU-server architectures and the design choices behind AI infrastructure.</li>
+        </ul>
+      </article>
 
-         <ul>
-          <li> Explored  AI Factory and GPU server architectures, focusing on configuration 
-          </li>
-          <li>Implemented a Kubernetes + Slurm scheduling architecture on a test server bed using the SLINKY Slurm
-Operator and Slurm Bridge.</li>
-          <li>Understanding of GPU-server architecture and the design choices behind AI infrastructure.</li>
-          
-      </ul> 
-
+      <article class="proj">
+        <h3>PARAM VIDYA – Single-Rack Cluster HPC Lab</h3>
+        <p>A single-rack supercomputing setup: a ready-to-deploy AI/HPC lab combining CPU and GPU compute, with nodes provisioned over PXE boot to test the platform's software configuration end to end.</p>
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Cluster HPC Lab setup</dd></div>
+          <div><dt>Stack</dt><dd>PXE Boot, Kubernetes, Docker, Linux</dd></div>
+        </dl>
+        <ul>
+          <li>Bare-metal nodes provisioned over PXE into a working AI training environment.</li>
+          <li>Reference bed for hybrid scheduling and AI Factory experiments.</li>
+        </ul>
       </article>
     </div>
   </div>
@@ -345,17 +327,16 @@ Operator and Slurm Bridge.</li>
 
 <section id="talks">
   <div class="wrap sec">
-    <h2>Representations and Events </h2>
+    <h2>Representations and Events</h2>
     <ul class="talks">
+      <li><time datetime="2026">TecVerse 2026</time><span>Represented C-DAC with a live demonstration of PARAM Shavak, the system design and PARAM VIDYA — Cluster HPC LAB setup, a single-rack supercomputing setup.</span></li>
       <li><time datetime="2026">NSM Conclave 2026</time><span>Showcased PARAM Shavak 2.0 and demonstrated its HPC capabilities for AI applications.</span></li>
-      <li><time datetime="2025">Tec-Verse 2025</time><span> Represented C-DAC with a live demonstration of PARAM Shavak, the system design and HPC applications <a href="https://lnkd.in/p/dubg5KDT">  Linkedin Post </a></span></li>
-      <li><time datetime="2025">Super Computing India 2025</time><span> Hosted the PARAM Shavak User Meet, Poster presentation: “Bharat Operating System Solutions (BOSS) for PARAM Shavak Desktop HPC
-System”. <a href="https://lnkd.in/p/dtbEiciU">Linkedin Post</a></span></li>
+      <li><time datetime="2025">Tec-Verse 2025</time><span>Represented C-DAC with a live demonstration of PARAM Shavak, the system design and HPC applications. <a href="https://lnkd.in/p/dubg5KDT">LinkedIn post</a></span></li>
+      <li><time datetime="2025">Super Computing India 2025</time><span>Hosted the PARAM Shavak User Meet, poster presentation: "Bharat Operating System Solutions (BOSS) for PARAM Shavak Desktop HPC System". <a href="https://lnkd.in/p/dtbEiciU">LinkedIn post</a></span></li>
     </ul>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
   <div class="wrap sec contact">
     <h2>Contact</h2>
@@ -373,11 +354,11 @@ System”. <a href="https://lnkd.in/p/dtbEiciU">Linkedin Post</a></span></li>
 </main>
 
 <footer>
-  <div class="wrap"> anuj_m - github </div>
+  <div class="wrap">anuj_m - github</div>
 </footer>
 
-<!-- Interactive world guide. EDIT: set both href values below to your interactive world page (e.g. interactive-world.html).
-     To move it to the left side, change class="gui" to class="gui left". Add target="_blank" rel="noopener" to open in a new tab. -->
+<!-- Interactive world guide. Set both href values to your interactive world page.
+     To move it to the left side, change class="gui" to class="gui left". -->
 <aside class="gui" id="gui" aria-label="Interactive world shortcut">
   <div class="gui-bubble">
     <button class="gui-x" type="button" aria-label="Hide message">&times;</button>

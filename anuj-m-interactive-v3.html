@@ -125,6 +125,10 @@ transform:scale(.86);opacity:.55;transition:transform .8s var(--ease),opacity .6
 .roam{position:fixed;top:50%;transform:translateY(-50%);z-index:60;width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,17,25,.75);color:var(--cyan);font-size:1.2rem;cursor:pointer;transition:var(--ease) .3s;backdrop-filter:blur(6px)}
 .roam:hover{border-color:var(--cyan);box-shadow:0 0 24px rgba(79,216,255,.4);transform:translateY(-50%) scale(1.1)}
 #prev{left:1.2rem}#next{right:1.2rem}
+/* back-to-profile button */
+.backbtn{position:fixed;top:64px;left:1.2rem;z-index:60;display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line2);border-radius:9px;background:rgba(10,17,25,.78);color:var(--cyan);font:500 .68rem var(--mono);letter-spacing:.14em;padding:.55rem .9rem;text-decoration:none;cursor:pointer;backdrop-filter:blur(6px);transition:var(--ease) .3s}
+.backbtn:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(79,216,255,.4);transform:translateY(-2px)}
+@media(max-width:700px){.backbtn{top:auto;bottom:3.4rem;left:.8rem}}
 /* ============ KVM CONSOLE ============ */
 #kvm{position:fixed;z-index:70;top:74px;bottom:64px;left:50%;width:min(880px,94vw);transform:translate(-50%,18px);border-radius:18px;overflow:hidden;
 background:rgba(7,12,19,.92);border:1px solid rgba(79,216,255,.4);box-shadow:0 0 0 1px rgba(79,216,255,.15),0 0 60px rgba(79,216,255,.15),0 40px 90px rgba(0,0,0,.7);backdrop-filter:blur(14px);
@@ -396,37 +400,60 @@ background-image:repeating-linear-gradient(0deg,rgba(3,6,10,.92) 0 3px,transpare
 .cube .f4{--fc:#4fd8ff;transform:rotateY(-90deg) translateZ(36px)}
 .cube .f5{--fc:#f2f4f8;transform:rotateX(90deg) translateZ(36px)}
 .cube .f6{--fc:#9d8bff;transform:rotateX(-90deg) translateZ(36px)}
-/* ===== roaming robot (wall-e) ===== */
-/* ===== roaming robot (wall-e type) ===== */
-#robotway{position:fixed;left:0;right:0;bottom:3rem;height:2.3rem;z-index:64;pointer-events:none;
+/* ===== gpu core map (animated telemetry) ===== */
+/* ===== per-skill module art ===== */
+.skart{height:100px;margin:.4rem 0 .2rem;display:flex;align-items:center;justify-content:center;background:rgba(4,8,13,.6);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.skart svg{height:88px;width:auto;max-width:100%;display:block}
+.ska-p{animation:skap 1.8s ease-in-out infinite}
+@keyframes skap{0%,100%{opacity:.25}50%{opacity:1}}
+.ska-f{animation:skaf 1s linear infinite}
+@keyframes skaf{to{stroke-dashoffset:-24}}
+.ska-b{animation:skab 1s steps(1) infinite}
+@keyframes skab{50%{opacity:0}}
+.ska-s{transform-box:fill-box;transform-origin:center;animation:skas 2.4s linear infinite}
+@keyframes skas{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.skart *{animation:none!important}}
+/* ===== roaming robots (wall-e twins) ===== */
+#robotway{position:fixed;left:0;right:0;bottom:.5rem;height:2.3rem;z-index:64;pointer-events:none;
 background:
 linear-gradient(180deg,rgba(79,216,255,.11),rgba(79,216,255,.02)),
 repeating-linear-gradient(90deg,rgba(79,216,255,.13) 0 2px,transparent 2px 64px);
 border-top:1px solid rgba(79,216,255,.28);border-bottom:1px solid rgba(110,170,215,.16);
 box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 #robotway::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(4,8,14,.55) 0 14px,transparent 14px 132px)}
-#robot{position:fixed;left:0;bottom:5.3rem;z-index:65;width:122px;cursor:pointer;perspective:420px}
-#robot .rbub{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:158px;background:rgba(10,17,25,.95);border:1px solid rgba(79,216,255,.45);color:var(--txt);font:.64rem/1.5 var(--mono);padding:.5rem .75rem;border-radius:10px;opacity:0;transition:opacity .4s;box-shadow:0 10px 26px rgba(0,0,0,.55)}
-#robot.talk .rbub{opacity:1}
-#robot .rbub::after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:rgba(79,216,255,.45)}
-#robot .rflip{width:100%;will-change:transform}
-#robot .rbody{transform-origin:50% 62%}
-#robot svg{width:100%;height:auto;display:block;overflow:visible}
-#robot.walk .rbody{animation:rwalk .48s ease-in-out infinite alternate}
+.bot{position:fixed;left:0;bottom:1.6rem;z-index:65;width:122px;cursor:pointer;perspective:420px;
+--bub:rgba(79,216,255,.5);--eye:#4fd8ff}
+.bot.alt{--bub:rgba(92,232,168,.55);--eye:#5ce8a8}
+.bot .rbub{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:158px;background:rgba(10,17,25,.95);border:1px solid var(--bub);color:var(--txt);font:.64rem/1.5 var(--mono);padding:.45rem .6rem;border-radius:8px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;white-space:normal}
+.bot.talk .rbub{opacity:1}
+.bot .rbub::after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--bub)}
+.bot .rflip{width:100%;will-change:transform}
+.bot .rbody{transform-origin:50% 62%}
+.bot svg{width:100%;height:auto;display:block;overflow:visible}
+.bot.alt .rbody svg{filter:hue-rotate(150deg) saturate(1.35)}
+.bot.walk .rbody{animation:rwalk .48s ease-in-out infinite alternate}
 @keyframes rwalk{from{transform:translateY(0) rotate(-1.1deg)}to{transform:translateY(-3px) rotate(1.1deg)}}
-#robot.spin .rbody{animation:rspin .85s cubic-bezier(.45,0,.55,1) 1 both}
+.bot.spin .rbody{animation:rspin .85s cubic-bezier(.45,0,.55,1) 1 both}
 @keyframes rspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
-#robot .rwheel{transform-box:fill-box;transform-origin:center;animation:wspin .55s linear infinite;animation-play-state:paused}
-#robot.walk .rwheel{animation-play-state:running}
+.bot .rwheel{transform-box:fill-box;transform-origin:center;animation:wspin .55s linear infinite;animation-play-state:paused}
+.bot.walk .rwheel{animation-play-state:running}
 @keyframes wspin{to{transform:rotate(360deg)}}
-#robot .rblink{transform-box:fill-box;transform-origin:center;animation:rblink 4.2s ease-in-out infinite}
+.bot .rblink{transform-box:fill-box;transform-origin:center;animation:rblink 4.2s ease-in-out infinite}
 @keyframes rblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-#robot .rarm{transform-box:fill-box;transform-origin:center;animation:rarm .48s ease-in-out infinite alternate;animation-play-state:paused}
-#robot.walk .rarm{animation-play-state:running}
+.bot .rarm{transform-box:fill-box;transform-origin:center;animation:rarm .48s ease-in-out infinite alternate;animation-play-state:paused}
+.bot.walk .rarm{animation-play-state:running}
 @keyframes rarm{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-#robot .raled{animation:pulse 1.6s ease-in-out infinite}
-#robot .reye{filter:drop-shadow(0 0 5px rgba(79,216,255,.9))}
-@media(max-width:760px){#robot{width:86px;bottom:4.4rem}#robot .rbub{width:130px;font-size:.56rem}}
+.bot .raled{animation:pulse 1.6s ease-in-out infinite}
+.bot .reye{filter:drop-shadow(0 0 5px var(--eye))}
+/* drive mode */
+.drivehint{position:fixed;left:50%;bottom:.5rem;transform:translateX(-50%);z-index:66;background:rgba(10,17,25,.92);border:1px solid var(--cyan);border-radius:9px;color:var(--txt);font:.62rem var(--mono);letter-spacing:.08em;padding:.5rem .9rem;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 0 18px rgba(79,216,255,.25)}
+.drivehint.on{opacity:1}
+.drivehint kbd{background:rgba(79,216,255,.15);border:1px solid var(--cyan);border-radius:4px;padding:.05rem .35rem;margin:0 .1rem}
+.bot.driven .rbub{opacity:1}
+.spk{position:fixed;width:7px;height:7px;border-radius:50%;z-index:66;pointer-events:none;animation:spk .9s ease-out forwards}
+.spk.c1{background:#4fd8ff}.spk.c2{background:#5ce8a8}.spk.c3{background:#e2b25c}
+@keyframes spk{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@media(max-width:760px){.bot{width:86px;bottom:1.2rem}.bot .rbub{width:130px;font-size:.56rem}}
 @media(max-width:760px){
 #map{display:none}
 #top .meta span:nth-child(n+3){display:none}
@@ -442,7 +469,7 @@ box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 <!-- ===== entry ===== -->
 <div id="entry">
 <div class="entrybox">
-<div class="etitle">PARAM&nbsp;SHAVAK&nbsp;DC<small> Pune · Cold Aisle 01 · Visitor Access</small></div>
+<div class="etitle">PORTFOLIO&nbsp;DC<small> Pune · Cold Aisle 01 · Visitor Access</small></div>
 <div id="bootlog"></div>
 <div class="badge" id="badge"><i></i><span id="btxt">SECURITY BADGE — SCAN</span></div>
 </div>
@@ -473,9 +500,10 @@ box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 </div>
 <button class="roam" id="prev" aria-label="Previous rack">←</button>
 <button class="roam" id="next" aria-label="Next rack">→</button>
+<a class="backbtn" href="https://zaznzuzj.github.io/technical_P/profile.html" aria-label="Back to profile">← PROFILE</a>
 <div id="robotway" aria-hidden="true"></div>
 <!-- ===== roaming robot (wall-e type) ===== -->
-<div id="robot" role="button" tabindex="0" aria-label="Patrol robot — click to interact">
+<div class="bot" id="robot" role="button" tabindex="0" aria-label="Patrol robot — click to interact">
 <div class="rbub" id="rbub">beep! scanning cold aisle…</div>
 <div class="rflip" id="rflip">
 <div class="rbody">
@@ -514,6 +542,11 @@ box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 </div>
 </div>
 </div>
+<div class="bot alt" id="robot2" role="button" tabindex="0" aria-label="Patrol robot BOLT-2 — click to interact">
+<div class="rbub" id="rbub2">BOLT-2 online…</div>
+<div class="rflip" id="rflip2"></div>
+</div>
+<div class="drivehint" id="drivehint">🎮 DRIVE MODE · <kbd>←</kbd><kbd>→</kbd> roll · <kbd>↑</kbd> beep · <kbd>ESC</kbd> hop out</div>
 <!-- ===== stage ===== -->
 <div id="stage"><div id="cam"></div></div>
 <!-- ===== KVM console ===== -->
@@ -531,7 +564,7 @@ box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 <div class="con fadein">
 <span class="datechip">root@param-shavak</span>
 <h2>WHOAMI — Anuj Marudachalam</h2>
-<p class="lead">HPC Engineer with hands-on experience in <b>Linux systems engineering</b>, custom OS development (<b>Linux From Scratch</b>), and HPC infrastructure deployment on <b>PARAM Shavak</b> systems. Skilled in cluster management, <b>Slurm/Kubernetes orchestration</b>, and VR–GPU computing stacks — passionate about systems optimization and emerging <b>AI infrastructure</b>.</p>
+<p class="lead">HPC Engineer with hands-on experience in <b>Linux systems engineering</b>, custom OS development (<b>Linux From Scratch</b>), and HPC infrastructure deployment on <b>PARAM Shavak</b> systems. Skilled in cluster management, <b>Slurm orchestration</b>, and VR–GPU computing stacks — passionate about systems optimization and emerging <b>AI infrastructure</b>.</p>
 <div class="btnrow">
 <a class="btn btn-c" href="#p-projects" data-go="projects">Open Projects Rack</a>
 <a class="btn btn-g" href="#p-contact" data-go="contact">Uplink / Contact</a>
@@ -542,7 +575,7 @@ box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 <div><b data-count="2">0</b><span>custom test beds built from scratch</span></div>
 <div><b data-count="4">0</b><span>national events represented</span></div>
 </div>
-<div class="labbox" style="margin-top:1.3rem"><div class="lt">Personal Skills</div><div class="tags"><span class="tag">Problem solving</span><span class="tag">Quick learner</span><span class="tag">Team collaboration</span><span class="tag">Debugging under pressure</span><span class="tag">Documentation</span><span class="tag">Mentoring</span><span class="tag">Curiosity-driven</span></div></div>
+<div class="labbox" style="margin-top:1.3rem"><div class="lt">Personal Skills</div><div class="tags"><span class="tag">Problem solving</span><span class="tag">Quick learner</span><span class="tag">Team collaboration</span><span class="tag">Debugging</span><span class="tag">Documentation</span><span class="tag">Mentoring</span><span class="tag">Curiosity-driven</span></div></div>
 <div class="term" id="miniterm"></div>
 <div class="labbox" style="margin-top:1.2rem"><div class="lt">Off-Clock · Hobbies</div>
 <div class="hobbies">
@@ -560,7 +593,7 @@ box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 <div class="skstage" id="skstage"><div class="skrot" id="skrot"></div></div>
 <div class="sknav"><button id="skprev" type="button" aria-label="Previous skill">←</button><div class="skdots" id="skdots"></div><button id="sknext" type="button" aria-label="Next skill">→</button></div>
 </div>
-<div class="labbox fadein" id="skdetail" style="margin-top:1rem"><div class="lt" id="skname">MODULE</div><p id="skdesc" style="color:var(--txt2);font-size:.86rem;line-height:1.7;margin-bottom:.4rem"></p><div class="tags" id="sktags"></div></div>
+<div class="labbox fadein" id="skdetail" style="margin-top:1rem"><div class="lt" id="skname">MODULE</div><div class="skart" id="skart"></div><p id="skdesc" style="color:var(--txt2);font-size:.86rem;line-height:1.7;margin-bottom:.4rem"></p><div class="tags" id="sktags"></div></div>
 </div>
 </template>
 <template id="t-experience">
@@ -676,6 +709,7 @@ box-shadow:0 -10px 26px rgba(0,0,0,.4)}
 <h2>OPERATOR LOG — EVENT BLOG</h2>
 <p class="lead">Field notes from the floor: showcases, demos and national events where PARAM Shavak met the supercomputing community. <b>Scroll the feed</b> — posts reveal as they enter the screen, and each one links the full story on LinkedIn.</p>
 <div class="blogfeed" id="blogfeed">
+<div class="bpost rv"><div class="bmeta"><span class="datechip">2026</span><span class="btag">MeitY</span></div><div class="bt">TechVerse 2026 — PARAM Shavak + PARAM Vidya live demo</div><p>Represented C-DAC with a live demonstration of PARAM Shavak, the system design and the PARAM VIDYA cluster — a single-rack HPC lab setup for AI workloads.</p></div>
 <div class="bpost rv"><div class="bmeta"><span class="datechip">2026</span><span class="btag">Showcase</span></div><div class="bt">NSM Conclave 2026 — PARAM Shavak 2.0 on the national stage</div><p>Represented C-DAC at the National Supercomputing Mission Conclave, showcasing PARAM Shavak 2.0 and demonstrating how a desktop supercomputer carries real AI workloads end to end — from CUDA kernels on the GPU variants to containerised training pipelines under Slurm.</p><a class="elink" href="https://lnkd.in/p/dPN5Raph" target="_blank" rel="noopener">Read on LinkedIn ↗</a></div>
 <div class="bpost rv"><div class="bmeta"><span class="datechip">2025</span><span class="btag">Demo</span></div><div class="bt">AI-Summit 2025 — HPC for AI, live on the floor</div><p>Demonstrated PARAM Shavak 2.0's HPC capabilities for AI applications alongside the national AI ecosystem showcase — deep-learning training, inference and the AI Factory story, running on the same stack that powers full-scale clusters.</p></div>
 <div class="bpost rv"><div class="bmeta"><span class="datechip">2025</span><span class="btag">Poster</span></div><div class="bt">Supercomputing India 2025 — BOSS for PARAM Shavak</div><p>Presented the poster "Bharat Operating System Solutions (BOSS) for PARAM Shavak Desktop HPC System" — a custom, RHEL-compatible OS built from source with Linux From Scratch for the desktop HPC platform — and hosted the PARAM Shavak user meet with the HPC community.</p><a class="elink" href="https://lnkd.in/p/dtbEiciU" target="_blank" rel="noopener">Read on LinkedIn ↗</a></div>
@@ -718,9 +752,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- rack definitions ---------- */
 const RACKS=[
 {id:'home',label:'RACK 00 · WHOAMI',title:'KVM // RACK-00 · WHOAMI',units:['node001 · login','node002 · shell','gpu001 · rtx4000','gpu002 · rtx4500','gpu003 · rtx5000','cn01..cn06 · cpu','ps-boss-os · mgmt','net-sw01 · uplink'],foot:'TEMP 21.4°C'},
-{id:'skills',label:'RACK 01 · SKILLS',title:'KVM // RACK-01 · SKILL MODULES',units:['mod-hpc · slurm','mod-linux · lfs','mod-prov · pxe','mod-k8s · docker','mod-mon · prom','mod-vr · openxr','mod-dev · python'],foot:'LOAD 88%'},
+{id:'skills',label:'RACK 01 · SKILLS',title:'KVM // RACK-01 · SKILL MODULES',units:['mod-hpc · slurm','mod-linux · lfs','mod-prov · pxe','mod-k8s · docker','mod-mon · prom','mod-vr · openxr','mod-gpu · mig/vgpu','mod-dev · python'],foot:'LOAD 88%'},
 {id:'experience',label:'RACK 02 · JOBS',title:'KVM // RACK-02 · JOB NODES',units:['cdac-pe01 · active','cdac-pe02 · active','param-vidya · test','slinky-bed · test','sieva-w01 · retired','monitor · grafana'],foot:'QUEUE 0 PEND'},
-{id:'projects',label:'RACK 03 · COMPUTE',title:'KVM // RACK-03 · COMPUTE DEPLOYMENTS',units:['param-shavak-2.0','ps-boss · lfs','ai-factory · slinky','param-vidya · ai','quantum-sim','storage · lustre'],foot:'GPU UTIL 74%'},
+{id:'projects',label:'RACK 03 · COMPUTE',title:'KVM // RACK-03 · COMPUTE DEPLOYMENTS',units:['param-shavak-2.0','ps-boss · lfs','ai-factory · slinky','param-vidya · ai','quantum-sim','storage · lustre'],foot:'DIGI CLUSTER'},
 {id:'events',label:'RACK 04 · DISPLAY WALL',title:'KVM // RACK-04 · OPERATOR EVENTS',units:['nsm-2026 · wall','ai-summit-2025','sci-2025 · poster','techverse-2025','user-meet · live'],foot:'STREAM LIVE'},
 {id:'education',label:'RACK 05 · COLD STORAGE',title:'KVM // RACK-05 · STORAGE ARRAY',units:['archive · pgd-hpc','archive · mca','archive · bsc-csd','backup · 2021-24','snapshot · final'],foot:'INTEGRITY OK'},
 {id:'contact',label:'RACK 06 · UPLINK',title:'KVM // RACK-06 · CONTACT UPLINK',units:['smtp · gmail relay','sip · +91 85476…','git · zAzNzUzJ','lnk · anuj-ms','cdn · resume.pdf','admin · anuj_m'],foot:'LINK UP'},
@@ -735,7 +769,7 @@ const units=r.units.map(u=>{
 const cls=['b','a','c'][Math.floor(Math.random()*3)];
 return '<div class="unit"><span class="vents"><i></i><i></i><i></i><i></i></span><span class="name">'+u+'</span><span class="leds"><i class="'+(Math.random()<.75?cls:'')+'"></i><i class="'+(Math.random()<.5?'b':'')+'"></i><i></i></span></div>';
 }).join('');
-el.innerHTML='<div class="tag">'+r.label+'</div><div class="frame"><div class="head"><span>RK-'+String(i).padStart(2,'0')+'</span><span class="st"><i></i><i></i><i></i></span></div><div class="units">'+units+'</div><div class="foot"><span> DIGI CLUSTER </span><span><b>'+r.foot+'</b></span></div></div><span class="knob"></span>';
+el.innerHTML='<div class="tag">'+r.label+'</div><div class="frame"><div class="head"><span>RK-'+String(i).padStart(2,'0')+'</span><span class="st"><i></i><i></i><i></i></span></div><div class="units">'+units+'</div><div class="foot"><span>PARAM SHAVAK</span><span><b>'+r.foot+'</b></span></div></div><span class="knob"></span>';
 el.addEventListener('click',()=>{if(swmoved){swmoved=false;return}select(i,true)});
 el.addEventListener('keydown',e=>{if(e.key==='Enter'){select(i,true)}});
 cam.appendChild(el);
@@ -969,16 +1003,16 @@ if(jobTimer){clearInterval(jobTimer);jobTimer=null}
 const DISKS={
 shavak:{name:'DA-01 · PARAM SHAVAK 2.0',img:'PS-BOSS / HPC+AI+QTM',
 boot:['[rd] *disk DA-01 detected on bay-03 — SATA link up*','[ok] mounting /dev/sda1 → /mnt/param-shavak','[ok] loading PS-BOSS image · SLURM + Munge','[ok] gpu: rtx[4000,4500,5000] · CUDA toolkit OK','[ok] slurmctld: partitions AI / HPC / QUANTUM registered','[hi] >>> SYSTEM READY — 80+ deployments online'],
-html:'<div class="node-card"><div class="ph"><h3>PARAM SHAVAK 2.0</h3><span class="pbadge">HPC Platform</span></div><div class="pper">2024 – Present · C-DAC</div><p>"Supercomputing in a Box" — C-DAC\'s indigenous desktop supercomputer on the Rudra server: end-to-end integration, validation and large-scale deployment across AI, HPC and Quantum simulation variants.</p><div class="tags"><span class="tag">HPC</span><span class="tag">AI</span><span class="tag">Quantum</span><span class="tag">SLURM</span><span class="tag">Linux</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ 80+ servers provisioned with custom OS images, applications and tooling.</li><li>▸ Storage + networking integration; hardware/software compatibility validation and testing.</li><li>▸ Built and tested the <b>VR Shavak</b> stack: OpenXR, SteamVR and Blender VR on Linux HPC.</li><li>▸ Live demos at TechVerse 2025 (MeitY), AI-Summit 2025 and NSM Conclave 2026; hosted the user meet at SCI 2025.</li></ul><div class="plinks"><a href="https://www.cdac.in/index.aspx?id=hpc_ss_param_shavak" target="_blank" rel="noopener">Official page ↗</a></div></div>'},
+html:'<div class="node-card"><div class="ph"><h3>PARAM SHAVAK 2.0</h3><span class="pbadge">HPC Platform</span></div><div class="pper">2024 – Present · C-DAC</div><p>"Supercomputing in a Box" — C-DAC\'s indigenous desktop supercomputer on the Rudra server: end-to-end integration, validation and large-scale deployment across AI, HPC and Quantum simulation variants.</p><div class="tags"><span class="tag">HPC</span><span class="tag">AI</span><span class="tag">Quantum</span><span class="tag">SLURM</span><span class="tag">Linux</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ 80+ servers deployed with custom OS images, SLURM, storage and networking.</li><li>▸ Hardware/software validation and compatibility testing on every unit.</li><li>▸ Live demos at TechVerse 2025, AI-Summit 2025, NSM Conclave 2026 and SCI 2025.</li></ul><div class="plinks"><a href="https://www.cdac.in/index.aspx?id=hpc_ss_param_shavak" target="_blank" rel="noopener">Official page ↗</a></div></div>'},
 psboss:{name:'DA-02 · PS-BOSS CUSTOM OS',img:'LFS / RHEL-COMPAT',
 boot:['[rd] *disk DA-02 detected on bay-03 — SATA link up*','[ok] mounting /dev/sda1 → /mnt/ps-boss','[wn] image: LFS build · RHEL-compatible · from source','[ok] kernel: compiled bzImage loaded · toolchain verified','[ok] init: system services · KDE / XFCE targets','[hi] >>> PS-BOSS ONLINE — Bharat OS for PARAM Shavak'],
-html:'<div class="node-card"><div class="ph"><h3>PS-BOSS — Custom OS</h3><span class="pbadge">Linux From Scratch</span></div><div class="pper">2024 – Present · C-DAC</div><p>BOSS-OS V1: an enterprise-grade, RHEL 9-compatible operating system for PARAM Shavak workstations — grown from LFS builds into a production AlmaLinux 9.5 image.</p><div class="tags"><span class="tag">LFS 12.x</span><span class="tag">ALMALINUX 9.5</span><span class="tag">KERNEL 5.14</span><span class="tag">SELINUX</span><span class="tag">KDE PLASMA</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ Full LFS builds from source: 25+ core packages, toolchain + kernel compiled; SysVinit and systemd variants (LFS 12.0 – 12.2), dual boot configured.</li><li>▸ Layered image: kernel 5.14.0-503.el9_5, glibc 2.34, GCC 11.5, RPM/dnf + EPEL 9, SELinux enabled, KDE Plasma 5.27.</li><li>▸ HPC stack baked in: Slurm 22.05.9, NVIDIA 570.158.01 + CUDA 12.8, CMake, Valgrind, HDF5 tools.</li><li>▸ Verified on Xeon Gold 6240R · 192 GB; poster presented at SCI 2025.</li></ul><div class="plinks"><a href="https://lnkd.in/p/dtbEiciU" target="_blank" rel="noopener">SCI 2025 post ↗</a></div></div>'},
+html:'<div class="node-card"><div class="ph"><h3>PS-BOSS — Custom OS</h3><span class="pbadge">Linux From Scratch</span></div><div class="pper">2024 – Present · C-DAC</div><p>BOSS-OS V1: an enterprise-grade, RHEL 9-compatible operating system for PARAM Shavak workstations — grown from LFS builds into a production AlmaLinux 9.5 image.</p><div class="tags"><span class="tag">LFS 12.x</span><span class="tag">ALMALINUX 9.5</span><span class="tag">KERNEL 5.14</span><span class="tag">SELINUX</span><span class="tag">KDE PLASMA</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ Complete OS built from source with LFS: toolchain, kernel, desktop and services.</li><li>▸ Hardened into a production, RHEL 9-compatible image for PARAM Shavak.</li><li>▸ Poster presented at Supercomputing India 2025.</li></ul><div class="plinks"><a href="https://lnkd.in/p/dtbEiciU" target="_blank" rel="noopener">SCI 2025 post ↗</a></div></div>'},
 aifac:{name:'DA-03 · AI FACTORY SLINKY',img:'K8S + SLURM HYBRID',
 boot:['[rd] *disk DA-03 detected on bay-03 — SATA link up*','[ok] mounting /dev/sda1 → /mnt/ai-factory','[ok] kubelet: node registered · slinky-operator running','[ok] slurm-bridge: resource accounting reconciled','[wn] hybrid scheduler: K8s ⇄ SLURM sharing node pool','[hi] >>> AI FACTORY READY — hybrid scheduling active'],
-html:'<div class="node-card"><div class="ph"><h3>AI FACTORY — SLINKY</h3><span class="pbadge">Hybrid Scheduling</span></div><div class="pper">2024 – Present · C-DAC</div><p>Slurm ↔ Kubernetes integration on a unified testbed, using the Slinky <b>Slurm Bridge</b> so containerized AI workloads and traditional batch HPC jobs share one scheduler and one node pool.</p><div class="tags"><span class="tag">KUBERNETES</span><span class="tag">SLURM 22.05</span><span class="tag">SLINKY BRIDGE</span><span class="tag">KUBEADM</span><span class="tag">GPU</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ Chose Slurm Bridge over Operator to reuse the existing Slurm controller: pods schedule via slurm-bridge-scheduler, partitions standard / slurm-bridge.</li><li>▸ Testbed: kubeadm + containerd + Flannel alongside the Slurm control plane; resource management with Slurm allocations + DRA evaluation.</li><li>▸ Validated end to end: sbatch training produced model.pkl + model_info.json; Iris inference served through NodePort with HTTP responses.</li><li>▸ Diagnosed and resolved a CPU DRA allocation mismatch between pod and Slurm node allocation.</li></ul></div>'},
+html:'<div class="node-card"><div class="ph"><h3>AI FACTORY — SLINKY</h3><span class="pbadge">Hybrid Scheduling</span></div><div class="pper">2024 – Present · C-DAC</div><p>Slurm ↔ Kubernetes integration on a unified testbed, using the Slinky <b>Slurm Bridge</b> so containerized AI workloads and traditional batch HPC jobs share one scheduler and one node pool.</p><div class="tags"><span class="tag">KUBERNETES</span><span class="tag">SLURM 22.05</span><span class="tag">SLINKY BRIDGE</span><span class="tag">KUBEADM</span><span class="tag">GPU</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ Kubernetes + Slurm testbed connected through the Slinky Slurm Bridge.</li><li>▸ Containerized AI workloads and HPC batch jobs share one node pool and scheduler.</li><li>▸ Validated end to end: sbatch training and served inference.</li></ul></div>'},
 vidya:{name:'DA-04 · PARAM VIDYA TEST BED',img:'PXE / CPU+GPU AI LAB',
 boot:['[rd] *disk DA-04 detected on bay-03 — SATA link up*','[ok] mounting /dev/sda1 → /mnt/param-vidya','[ok] pxe: nodes provisioned over network boot','[ok] gpu pool + cpu pool joined to cluster','[wn] platform software configuration: TESTING IN PROGRESS','[hi] >>> PARAM VIDYA READY — AI lab node online'],
-html:'<div class="node-card"><div class="ph"><h3>PARAM VIDYA — AI TEST BED</h3><span class="pbadge">AI Lab</span></div><div class="pper">2025 · Currently in testing</div><p>Ready-to-deploy AI lab combining CPU/GPU compute, with nodes provisioned over PXE boot to test the platform\'s software configuration end to end.</p><div class="tags"><span class="tag">PXE Boot</span><span class="tag">GPU</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Linux</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ Bare-metal nodes provisioned over PXE into a working AI training environment.</li><li>▸ Combines CPU and GPU compute to validate the platform software stack.</li><li>▸ Reference bed for hybrid scheduling and AI Factory experiments.</li></ul></div>'}
+html:'<div class="node-card"><div class="ph"><h3>PARAM VIDYA — AI TEST BED</h3><span class="pbadge">AI Lab</span></div><div class="pper">2025 · Currently in testing</div><p>Ready-to-deploy AI lab combining CPU/GPU compute, with nodes provisioned over PXE boot to test the platform\'s software configuration end to end.</p><div class="tags"><span class="tag">PXE Boot</span><span class="tag">GPU</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Linux</span></div><ul style="list-style:none;margin-top:.8rem"><li>▸ Bare-metal nodes provisioned over PXE into a working AI training lab.</li><li>▸ CPU + GPU pools validate the platform software stack end to end.</li></ul></div>'}
 };
 function wireDisks(){
 const shelf=document.getElementById('shelf'),sled=document.getElementById('sled'),
@@ -1052,14 +1086,16 @@ addEventListener('pointermove',mv);addEventListener('pointerup',up);
 ej.addEventListener('click',reset);
 }
 /* ---------- skills blade carousel ---------- */
+let skS=null; /* shared drag state so global listeners are installed only once */
 const SKILLS=[
-{n:'HPC & CLUSTER',ic:'🖥️',d:'Slurm scheduling, Munge auth, LDAP, PXE boot, xCAT provisioning and cluster management — plus the SLINKY Slurm Operator and Slurm Bridge for hybrid scheduling. Deliver end-to-end: login node to job completion.',t:['SLURM','MUNGE','LDAP','XCAT','PXE','SLINKY','SLURM-BRIDGE','CLUSTER MGMT']},
-{n:'LINUX SYSTEMS',ic:'🐧',d:'RHEL-based (Rocky, AlmaLinux) and Ubuntu systems — including complete operating systems built from source with Linux From Scratch (SysVinit + systemd, LFS 12.x), kernel compilation, SELinux baselines and low-level boot debugging.',t:['LFS','ALMALINUX','ROCKY','RHEL','UBUNTU','KERNEL','SELINUX','TOOLCHAIN']},
-{n:'PROVISIONING',ic:'🚀',d:'Automated, reproducible cluster bring-up from bare metal to running jobs — network boot, addressing, OS imaging, RAID, Ansible automation and server troubleshooting.',t:['PXE','DHCP','DNS','ANSIBLE','RAID','BASH','IPMI','IMG BUILD']},
-{n:'CONTAINERS & VMs',ic:'☁️',d:'Kubernetes + Docker for AI workloads, VMware administration and Proxmox virtualization — deployed alongside Slurm through the Slinky Bridge hybrid scheduling model.',t:['KUBERNETES','DOCKER','KUBEADM','VMWARE','PROXMOX','HELM']},
-{n:'MONITORING & STORAGE',ic:'📊',d:'Observability stacks (Prometheus, Grafana, sysstat) and resilient high-performance storage — NFS, RAID arrays and parallel filesystems for scientific workloads.',t:['PROMETHEUS','GRAFANA','SYSSTAT','RAID','NFS','LUSTRE']},
-{n:'VR & GPU',ic:'🎮',d:'Built and tested the VR Shavak software stack on Linux HPC systems — OpenXR, SteamVR, Blender VR — plus NVIDIA GPU driver / CUDA tooling for AI variants.',t:['OPENXR','STEAMVR','BLENDER VR','CUDA','NVIDIA DRIVERS','RTX']},
-{n:'DEVELOPMENT',ic:'💻',d:'Python, C and Bash scripting, PHP and PostgreSQL from the earlier ELD project, plus documentation (MkDocs) that keeps clusters operable.',t:['PYTHON','C','BASH','PHP','POSTGRESQL','GIT','MKDOCS']}
+{n:'HPC & CLUSTER',ic:'🖥️',art:'<svg viewBox="0 0 160 84"><rect x="14" y="8" width="132" height="68" rx="5" fill="#0b1520" stroke="rgba(110,170,215,.35)"/><rect x="22" y="14" width="116" height="12" rx="2" fill="#122435"/><rect x="22" y="30" width="116" height="12" rx="2" fill="#122435"/><rect x="22" y="46" width="116" height="12" rx="2" fill="#122435"/><rect x="22" y="62" width="116" height="12" rx="2" fill="#122435"/><circle cx="30" cy="20" r="3" fill="var(--green)" class="ska-p"/><circle cx="30" cy="36" r="3" fill="var(--cyan)" class="ska-p" style="animation-delay:.4s"/><circle cx="30" cy="52" r="3" fill="var(--green)" class="ska-p" style="animation-delay:.8s"/><circle cx="30" cy="68" r="3" fill="var(--amber)" class="ska-p" style="animation-delay:.2s"/><rect x="40" y="17" width="70" height="2" fill="rgba(79,216,255,.35)"/><rect x="40" y="23" width="46" height="2" fill="rgba(79,216,255,.2)"/><rect x="40" y="33" width="60" height="2" fill="rgba(79,216,255,.35)"/><rect x="40" y="39" width="74" height="2" fill="rgba(79,216,255,.2)"/><rect x="40" y="49" width="52" height="2" fill="rgba(79,216,255,.35)"/><rect x="40" y="55" width="66" height="2" fill="rgba(79,216,255,.2)"/><rect x="40" y="65" width="58" height="2" fill="rgba(79,216,255,.35)"/><rect x="40" y="71" width="40" height="2" fill="rgba(79,216,255,.2)"/></svg>',d:'Slurm scheduling, Munge auth, LDAP, PXE boot, xCAT provisioning and cluster management — plus the SLINKY Slurm Operator and Slurm Bridge for hybrid scheduling. Deliver end-to-end: login node to job completion.',t:['SLURM','MUNGE','LDAP','XCAT','PXE','SLINKY','SLURM-BRIDGE','CLUSTER MGMT']},
+{n:'LINUX SYSTEMS',ic:'🐧',art:'<svg viewBox="0 0 160 84"><rect x="18" y="8" width="124" height="68" rx="6" fill="#0a1320" stroke="rgba(110,170,215,.35)"/><rect x="18" y="8" width="124" height="14" rx="6" fill="#122435"/><circle cx="28" cy="15" r="3" fill="#ff6b6b"/><circle cx="38" cy="15" r="3" fill="#e2b25c"/><circle cx="48" cy="15" r="3" fill="#5ce8a8"/><text x="26" y="40" font-family="monospace" font-size="10" fill="var(--cyan)">$ make -j$(nproc)</text><text x="26" y="54" font-family="monospace" font-size="10" fill="var(--green)">[OK] bzImage 5.14</text><text x="26" y="68" font-family="monospace" font-size="10" fill="var(--txt2)">boot: vmlinuz</text><rect x="108" y="61" width="7" height="10" fill="var(--cyan)" class="ska-b"/></svg>',d:'RHEL-based (Rocky, AlmaLinux) and Ubuntu systems — including complete operating systems built from source with Linux From Scratch (SysVinit + systemd, LFS 12.x), kernel compilation, SELinux baselines and low-level boot debugging.',t:['LFS','ALMALINUX','ROCKY','RHEL','UBUNTU','KERNEL','SELINUX','TOOLCHAIN']},
+{n:'PROVISIONING',ic:'🚀',art:'<svg viewBox="0 0 160 84"><rect x="10" y="32" width="34" height="22" rx="3" fill="#122435" stroke="rgba(110,170,215,.4)"/><text x="16" y="46" font-family="monospace" font-size="7" fill="var(--cyan)">PXE/DHCP</text><rect x="118" y="8" width="34" height="16" rx="3" fill="#0b1520" stroke="rgba(79,216,255,.5)"/><rect x="118" y="34" width="34" height="16" rx="3" fill="#0b1520" stroke="rgba(79,216,255,.5)"/><rect x="118" y="60" width="34" height="16" rx="3" fill="#0b1520" stroke="rgba(79,216,255,.5)"/><line x1="44" y1="43" x2="116" y2="16" stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="5 7" class="ska-f"/><line x1="44" y1="43" x2="116" y2="42" stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="5 7" class="ska-f" style="animation-delay:.3s"/><line x1="44" y1="43" x2="116" y2="68" stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="5 7" class="ska-f" style="animation-delay:.6s"/><circle cx="135" cy="16" r="2.5" fill="var(--green)" class="ska-p"/><circle cx="135" cy="42" r="2.5" fill="var(--green)" class="ska-p" style="animation-delay:.3s"/><circle cx="135" cy="68" r="2.5" fill="var(--amber)" class="ska-p" style="animation-delay:.6s"/><text x="60" y="80" font-family="monospace" font-size="7" fill="var(--mut)">os image → bare metal</text></svg>',d:'Automated, reproducible cluster bring-up from bare metal to running jobs — network boot, addressing, OS imaging, RAID, Ansible automation and server troubleshooting.',t:['PXE','DHCP','DNS','ANSIBLE','RAID','BASH','IPMI','IMG BUILD']},
+{n:'CONTAINERS & VMs',ic:'☁️',art:'<svg viewBox="0 0 160 84"><rect x="12" y="12" width="66" height="60" rx="4" fill="none" stroke="rgba(110,170,215,.4)" stroke-dasharray="4 3"/><text x="20" y="24" font-family="monospace" font-size="7" fill="var(--mut)">VM · Proxmox</text><rect x="20" y="30" width="22" height="18" rx="3" fill="#122435" stroke="rgba(79,216,255,.5)"/><rect x="48" y="30" width="22" height="18" rx="3" fill="#122435" stroke="rgba(79,216,255,.5)" class="ska-p"/><rect x="20" y="52" width="22" height="18" rx="3" fill="#122435" stroke="rgba(79,216,255,.5)" class="ska-p" style="animation-delay:.5s"/><rect x="48" y="52" width="22" height="18" rx="3" fill="#122435" stroke="rgba(79,216,255,.5)"/><g class="ska-f"><path d="M84 42 h26" stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="5 7"/><path d="M84 56 h26" stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="5 7" style="animation-delay:.4s"/></g><rect x="116" y="14" width="32" height="24" rx="3" fill="none" stroke="var(--violet)"/><text x="121" y="29" font-family="monospace" font-size="7" fill="var(--violet)">POD</text><rect x="116" y="46" width="32" height="24" rx="3" fill="none" stroke="var(--cyan)"/><text x="119" y="61" font-family="monospace" font-size="7" fill="var(--cyan)">SLURM</text></svg>',d:'Kubernetes + Docker for AI workloads, VMware administration and Proxmox virtualization — deployed alongside Slurm through the Slinky Bridge hybrid scheduling model.',t:['KUBERNETES','DOCKER','KUBEADM','VMWARE','PROXMOX','HELM']},
+{n:'MONITORING & STORAGE',ic:'📊',art:'<svg viewBox="0 0 160 84"><rect x="12" y="10" width="86" height="44" rx="4" fill="#0a1320" stroke="rgba(110,170,215,.35)"/><polyline points="16,46 30,36 44,40 58,24 72,30 92,16" fill="none" stroke="var(--cyan)" stroke-width="1.6"/><circle cx="58" cy="24" r="2.6" fill="var(--cyan)" class="ska-p"/><circle cx="92" cy="16" r="2.6" fill="var(--green)" class="ska-p" style="animation-delay:.6s"/><text x="18" y="22" font-family="monospace" font-size="7" fill="var(--mut)">load avg</text><ellipse cx="112" cy="22" rx="20" ry="6" fill="#122435" stroke="rgba(110,170,215,.4)"/><rect x="92" y="22" width="40" height="26" fill="#122435" stroke="rgba(110,170,215,.4)"/><rect x="96" y="28" width="32" height="3" fill="rgba(79,216,255,.4)" class="ska-p"/><rect x="96" y="34" width="24" height="3" fill="rgba(79,216,255,.3)" class="ska-p" style="animation-delay:.5s"/><rect x="96" y="40" width="28" height="3" fill="rgba(79,216,255,.3)" class="ska-p" style="animation-delay:.9s"/><text x="96" y="62" font-family="monospace" font-size="7" fill="var(--mut)">/lustre fs</text><rect x="20" y="62" width="70" height="6" rx="3" fill="#122435"/><rect x="20" y="62" width="46" height="6" rx="3" fill="var(--cyan)" class="ska-p" style="animation-delay:.2s"/></svg>',d:'Observability stacks (Prometheus, Grafana, sysstat) and resilient high-performance storage — NFS, RAID arrays and parallel filesystems for scientific workloads.',t:['PROMETHEUS','GRAFANA','SYSSTAT','RAID','NFS','LUSTRE']},
+{n:'VR & GPU',ic:'🎮',art:'<svg viewBox="0 0 160 84"><g class="ska-p"><rect x="26" y="18" width="52" height="30" rx="12" fill="#122435" stroke="rgba(79,216,255,.55)"/><rect x="20" y="26" width="8" height="14" rx="4" fill="#122435" stroke="rgba(79,216,255,.55)"/><rect x="76" y="26" width="8" height="14" rx="4" fill="#122435" stroke="rgba(79,216,255,.55)"/><circle cx="44" cy="33" r="5" fill="var(--cyan)"/><circle cx="62" cy="33" r="5" fill="var(--cyan)"/></g><path d="M52 48 v10 h30 v-10" fill="none" stroke="rgba(110,170,215,.4)" stroke-dasharray="4 4"/><rect x="30" y="58" width="74" height="18" rx="3" fill="#0b1520" stroke="rgba(157,139,255,.6)"/><rect x="38" y="63" width="10" height="8" rx="1" fill="#9d8bff" class="ska-p"/><rect x="52" y="63" width="10" height="8" rx="1" fill="#9d8bff" class="ska-p" style="animation-delay:.4s"/><rect x="66" y="63" width="10" height="8" rx="1" fill="#9d8bff" class="ska-p" style="animation-delay:.8s"/><text x="82" y="71" font-family="monospace" font-size="8" fill="var(--violet)">CUDA</text><path d="M110 40 l14 -10 M110 44 l18 2 M110 48 l14 12" stroke="rgba(79,216,255,.5)" stroke-dasharray="3 5" class="ska-f"/><text x="116" y="26" font-family="monospace" font-size="7" fill="var(--cyan)">XrFrame</text></svg>',d:'Built and tested the VR Shavak software stack on Linux HPC systems — OpenXR, SteamVR, Blender VR — plus NVIDIA GPU driver / CUDA tooling for AI variants.',t:['OPENXR','STEAMVR','BLENDER VR','CUDA','NVIDIA DRIVERS','RTX']},
+{n:'GPU VIRTUALIZATION',ic:'🧩',art:'<svg viewBox="0 0 160 84"><rect x="14" y="16" width="132" height="52" rx="6" fill="#0b1520" stroke="rgba(110,170,215,.4)"/><text x="20" y="12" font-family="monospace" font-size="7" fill="var(--mut)">1× physical GPU</text><rect x="22" y="24" width="27" height="36" rx="2" fill="rgba(79,216,255,.28)" stroke="var(--cyan)" class="ska-p"/><rect x="53" y="24" width="27" height="36" rx="2" fill="rgba(157,139,255,.28)" stroke="var(--violet)" class="ska-p" style="animation-delay:.4s"/><rect x="84" y="24" width="27" height="36" rx="2" fill="rgba(92,232,168,.28)" stroke="var(--green)" class="ska-p" style="animation-delay:.8s"/><rect x="115" y="24" width="27" height="36" rx="2" fill="rgba(226,178,92,.28)" stroke="var(--amber)" class="ska-p" style="animation-delay:.2s"/><text x="27" y="45" font-family="monospace" font-size="8" fill="var(--cyan)">MIG 1</text><text x="58" y="45" font-family="monospace" font-size="8" fill="var(--violet)">MIG 2</text><text x="89" y="45" font-family="monospace" font-size="8" fill="var(--green)">vGPU</text><text x="119" y="45" font-family="monospace" font-size="8" fill="var(--amber)">vGPU</text><text x="42" y="80" font-family="monospace" font-size="7" fill="var(--mut)">HAMI time-slice · GRES</text></svg>',d:'Split one physical GPU into many virtual GPUs — MIG slices for isolated HPC/AI jobs, and vGPU sharing with HAMI so multiple tenants safely time-slice the same card. Wired into Slurm GRES and Kubernetes device plugins.',t:['MIG','vGPU','HAMI','NVIDIA','GRES','K8S DEVICE PLUGIN']},
+{n:'DEVELOPMENT',ic:'💻',art:'<svg viewBox="0 0 160 84"><rect x="20" y="12" width="120" height="60" rx="6" fill="#0a1320" stroke="rgba(110,170,215,.35)"/><rect x="20" y="12" width="120" height="12" rx="6" fill="#122435"/><circle cx="29" cy="18" r="2.6" fill="#ff6b6b"/><circle cx="38" cy="18" r="2.6" fill="#e2b25c"/><circle cx="47" cy="18" r="2.6" fill="#5ce8a8"/><text x="30" y="42" font-family="monospace" font-size="10" fill="var(--violet)">&lt;/&gt;</text><text x="58" y="42" font-family="monospace" font-size="9" fill="var(--cyan)">def sbatch():</text><text x="30" y="58" font-family="monospace" font-size="9" fill="var(--green)">  srun train.py</text><rect x="112" y="50" width="7" height="10" fill="var(--cyan)" class="ska-b"/><text x="30" y="70" font-family="monospace" font-size="7" fill="var(--mut)">python · C · bash · git</text></svg>',d:'Python, C and Bash scripting, PHP and PostgreSQL from the earlier ELD project, plus documentation (MkDocs) that keeps clusters operable.',t:['PYTHON','C','BASH','PHP','POSTGRESQL','GIT','MKDOCS']}
 ];
 let skTimer=null;
 function wireSkills(){
@@ -1071,7 +1107,7 @@ let cur=0;const len=SKILLS.length,step=360/len,R=290;
 SKILLS.forEach((s,i)=>{
 const c=document.createElement('div');c.className='skcard';
 c.innerHTML='<span class="feat">● FEATURED</span><div class="sic">'+s.ic+'</div><div class="snm">'+s.n+'</div><div class="sbl"><i></i><i></i><i></i><i></i></div><div class="sled"><i></i><i></i><i></i></div>';
-c.addEventListener('click',()=>{if(!skMoved)skGo(i)});
+c.addEventListener('click',()=>{if(!skS||!skS.moved)skGo(i)});
 rot.appendChild(c);
 const d=document.createElement('i');d.addEventListener('click',()=>skGo(i));dots.appendChild(d);
 });
@@ -1087,22 +1123,27 @@ c.classList.toggle('off',d>2&&d<len-2);
 document.getElementById('skname').textContent='MODULE // '+SKILLS[cur].n;
 document.getElementById('skdesc').textContent=SKILLS[cur].d;
 document.getElementById('sktags').innerHTML=SKILLS[cur].t.map(t=>'<span class="tag">'+t+'</span>').join('');
+const skArt=document.getElementById('skart');
+if(skArt){skArt.innerHTML=SKILLS[cur].art||''}
 const det=document.getElementById('skdetail');
 if(det){det.classList.remove('fadein');void det.offsetWidth;det.classList.add('fadein')}
 }
 function skGo(i){cur=(i+len)%len;lay()}
 document.getElementById('skprev').addEventListener('click',()=>skGo(cur-1));
 document.getElementById('sknext').addEventListener('click',()=>skGo(cur+1));
-/* swipe with cursor: drag the shelf */
-let skMoved=false,skx=0,skdrag=false;
-stageEl.addEventListener('pointerdown',e=>{skdrag=true;skMoved=false;skx=e.clientX;rot.classList.add('drag')});
-addEventListener('pointerup',e=>{if(!skdrag)return;skdrag=false;rot.classList.remove('drag');const dx=e.clientX-skx;
-if(dx<-45)skGo(cur+1);else if(dx>45)skGo(cur-1);setTimeout(()=>skMoved=false,50)});
-addEventListener('pointermove',e=>{if(skdrag){const dx=e.clientX-skx;if(Math.abs(dx)>8)skMoved=true;
-const off=dx/40;cards.forEach((c,i)=>{const d=(i-cur+len)%len;c.style.transform='translate(-50%,-50%) rotateY('+(d*step+off)+'deg) translateZ('+R+'px)'})}});
+/* swipe with cursor: drag the shelf — globals installed ONCE, state read via skS */
+skS={drag:false,x:0,moved:false,rot:rot,cards:cards,step:step,R:R,len:len,go:skGo,get cur(){return cur}};
+if(!wireSkills._wired){
+wireSkills._wired=true;
+addEventListener('pointerup',e=>{if(!skS||!skS.drag)return;skS.drag=false;skS.rot.classList.remove('drag');const dx=e.clientX-skS.x;
+if(dx<-45)skS.go(skS.cur+1);else if(dx>45)skS.go(skS.cur-1);setTimeout(()=>skS.moved=false,50)});
+addEventListener('pointermove',e=>{if(!skS||!skS.drag)return;const dx=e.clientX-skS.x;if(Math.abs(dx)>8)skS.moved=true;
+const off=dx/40;skS.cards.forEach((c,i)=>{const d=(i-skS.cur+skS.len)%skS.len;c.style.transform='translate(-50%,-50%) rotateY('+(d*skS.step+off)+'deg) translateZ('+skS.R+'px)'})});
+}
+stageEl.addEventListener('pointerdown',e=>{if(!skS)return;skS.drag=true;skS.moved=false;skS.x=e.clientX;skS.rot.classList.add('drag')});
 /* auto-rotation when idle */
 skTimer=setInterval(()=>{if(!document.body.contains(rot)){clearInterval(skTimer);skTimer=null;return}
-if(!skdrag)skGo(cur+1)},3800);
+if(!skS||!skS.drag)skGo(cur+1)},3800);
 skGo(0);
 }
 /* ---------- experience: live ops progress bars ---------- */
@@ -1117,48 +1158,104 @@ function tick(){lines.forEach(l=>{l._p+=l._v;if(l._p>=100){l._p=0;l._v=.9+Math.r
 l.querySelector('.obar i').style.width=l._p+'%';l.querySelector('.ot b').textContent=Math.round(l._p)+'%'})}
 tick();expTimer=setInterval(tick,200);
 }
-/* ---------- roaming robot ---------- */
-const robot=document.getElementById('robot'),rbub=document.getElementById('rbub'),rflip=document.getElementById('rflip');
-const RTIPS=['beep! scanning cold aisle… ❄️','bolt-check: 8 racks nominal ⚡','check the SILICON LAB — submit a job! ▶','add a project disk in RACK-03 💾','vram looking low… LAUNCH CUDA KERNEL ⚡','cold aisle optimal: 21.4°C','swipe the skills shelf — it spins! 🌀','dust detected… exterminating ✨'];
-let rxp=-160,rdir=1,rspeed=.9,rstate='walk',rtip=0,rhover=false;
-robot.classList.add('walk');
-function robotSay(){rbub.textContent=RTIPS[(rtip++)%RTIPS.length];robot.classList.add('talk');
-setTimeout(()=>robot.classList.remove('talk'),2400)}
-function robotTurn(){
-rstate='turn';robot.classList.remove('walk');robot.classList.add('spin');
-setTimeout(()=>{
-rdir*=-1;rflip.style.transform='scaleX('+(rdir>0?1:-1)+')';
-robot.classList.remove('spin');robot.classList.add('walk');rstate='walk';
-},900);
+/* ---------- roaming robots (twin patrol: BOLT-1 cyan · BOLT-2 green) ---------- */
+document.getElementById('rflip2').innerHTML=document.getElementById('rflip').innerHTML; /* clone the body */
+const TIPS1=['beep! scanning cold aisle… ❄️','bolt-check: 8 racks nominal ⚡','check the SILICON LAB — submit a job! ▶','add a project disk in RACK-03 💾','vram looking low… LAUNCH CUDA KERNEL ⚡','cold aisle optimal: 21.4°C','swipe the skills shelf — it spins! 🌀','dust detected… exterminating ✨'];
+const TIPS2=['boop! BOLT-2 joining patrol 🟢','thermal map: all lanes green ✅','psst — open RACK-00 and say hi 👋','lustre storage humming nicely 🗄️','ethernet + IB links: up and steady 🔗','who left coffee near node04? ☕⚠️','invert the job queue… just kidding 😄','antenna check… ping 0.3ms 📡'];
+const MEET1=['*clank* aisle clear, BOLT-2?','u turn — see you on the other side!'];
+const MEET2=['affirmative — racks all nominal 🟢','roger! turning back, keep patrolling'];
+function makeBot(el,bubId,flipId,tips,meets,speed,x,dir){
+const b={el,bub:document.getElementById(bubId),flip:document.getElementById(flipId),tips,meets,tip:Math.floor(Math.random()*tips.length),speed,dir,x,state:'walk',hover:false,_lx:NaN};
+b.el.classList.add('walk');
+b.say=function(txt){b.bub.textContent=txt||b.tips[(b.tip++)%b.tips.length];b.el.classList.add('talk');
+setTimeout(()=>b.el.classList.remove('talk'),2400)};
+b.turn=function(){if(b.state!=='walk')return;b.state='turn';b.el.classList.remove('walk');b.el.classList.add('spin');
+setTimeout(()=>{b.dir*=-1;b.flip.style.transform='scaleX('+(b.dir>0?1:-1)+')';
+b.el.classList.remove('spin');b.el.classList.add('walk');b.state='walk'},900)};
+b.stop=function(){if(b.state!=='walk'||b.hover)return;b.state='pause';b.el.classList.remove('walk');
+b.say();
+setTimeout(()=>{if(b.state==='pause'){b.el.classList.add('walk');b.state='walk'}},2100)};
+b.el.addEventListener('pointerenter',()=>b.hover=true);
+b.el.addEventListener('pointerleave',()=>b.hover=false);
+b.el.addEventListener('keydown',e=>{if(e.key==='Enter')b.el.click()});
+return b;
 }
-/* stop somewhere mid-aisle, share a comment, then continue */
-function robotStop(){
-if(rstate!=='walk'||rhover)return;
-rstate='pause';robot.classList.remove('walk');
-robotSay();
-setTimeout(()=>{if(rstate==='pause'){robot.classList.add('walk');rstate='walk'}},2100);
+const bot1=makeBot(document.getElementById('robot'),'rbub','rflip',TIPS1,MEET1,.9,-160,1);
+const bot2=makeBot(document.getElementById('robot2'),'rbub2','rflip2',TIPS2,MEET2,.72,innerWidth+40,-1);
+const hint=document.getElementById('drivehint');
+let driver=null,meets=0;
+/* click a robot to take control of it (little driving game) */
+function takeControl(b){
+if(driver===b){exitDrive();return}
+if(driver)exitDrive();
+driver=b;b.state='drive';b.key=0;b.el.classList.add('walk','driven');
+b.say('🎮 DRIVE MODE! ← → to roll, ↑ to beep, ESC to hop out');
+hint.classList.add('on');
 }
-setInterval(()=>{if(rstate==='walk'&&Math.random()<.6)robotStop()},7000);
-/* cursor friendly: hover pauses the patrol, click makes him spin + talk */
-robot.addEventListener('pointerenter',()=>{rhover=true});
-robot.addEventListener('pointerleave',()=>{rhover=false});
-robot.addEventListener('click',()=>{
-robotSay();
-if(rstate==='walk'){rstate='pause';robot.classList.remove('walk');robot.classList.add('spin');
-setTimeout(()=>{robot.classList.remove('spin');if(!rhover){robot.classList.add('walk');rstate='walk'}},900)}
+function exitDrive(){
+if(!driver)return;
+driver.el.classList.remove('walk','driven');driver.key=0;driver.state='walk';
+driver.say('patrol mode back on 🤖');
+driver=null;hint.classList.remove('on');
+}
+bot1.el.addEventListener('click',()=>takeControl(bot1));
+bot2.el.addEventListener('click',()=>takeControl(bot2));
+addEventListener('keydown',e=>{
+if(!driver)return;
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();driver.key=e.key==='ArrowLeft'?-1:1;
+driver.el.classList.add('walk')}
+else if(e.key==='ArrowUp'){e.preventDefault();driver.say()}
+else if(e.key==='Escape')exitDrive();
 });
-robot.addEventListener('keydown',e=>{if(e.key==='Enter')robot.click()});
-(function roam(){
-const W=innerWidth,rw=robot.offsetWidth||122;
-if(rstate==='walk'&&!rhover){
-rxp+=rspeed*rdir;
-if((rdir>0&&rxp>=W-rw-6)||(rdir<0&&rxp<=6))robotTurn();
+addEventListener('keyup',e=>{if(driver&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){driver.key=0;driver.el.classList.remove('walk')}});
+/* spark burst when the twins shake hands */
+function spark(x,y){
+for(let i=0;i<12;i++){
+const s=document.createElement('i');s.className='spk c'+(1+i%3);
+const a=Math.random()*Math.PI*2,d=26+Math.random()*34;
+s.style.left=x+'px';s.style.top=y+'px';
+s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d-14+'px');
+document.body.appendChild(s);setTimeout(()=>s.remove(),950);
 }
-robot.style.transform='translateX('+rxp+'px)';
+}
+/* they meet mid-aisle, exchange a line, spark a handshake, then turn back */
+let meetCd=5000;
+setInterval(()=>{const b=Math.random()<.5?bot1:bot2;if(b.state==='walk'&&Math.random()<.6)b.stop()},7000);
+const isRolling=b=>b.state==='walk'||b.state==='drive';
+(function roam(){
+const W=innerWidth;
+meetCd-=16;
+if(isRolling(bot1)&&isRolling(bot2)&&meetCd<=0&&Math.abs(bot1.x-bot2.x)<70){
+meetCd=16000;meets++;
+bot1.state='meet';bot2.state='meet';
+bot1.el.classList.remove('walk');bot2.el.classList.remove('walk');
+const mx=(bot1.x+bot2.x)/2+60;
+setTimeout(()=>{spark(mx,innerHeight-38);
+bot1.say(bot1.meets[0]+' 🤝 handshake #'+meets);bot2.say(bot2.meets[0])},350);
+setTimeout(()=>{bot1.say(bot1.meets[1]);bot2.say(bot2.meets[1])},2800);
+setTimeout(()=>{
+[bot1,bot2].forEach(b=>{b.dir*=-1;b.flip.style.transform='scaleX('+(b.dir>0?1:-1)+')';
+if(b!==driver)b.el.classList.add('walk');b.state=(b===driver)?'drive':'walk'});
+},3200);
+}
+[bot1,bot2].forEach(b=>{
+const rw=b.el.offsetWidth||122;
+if(b.state==='drive'&&driver===b){
+if(b.key){b.x+=2.8*b.key;
+if(b.key!==b.dir){b.dir=b.key;b.flip.style.transform='scaleX('+(b.dir>0?1:-1)+')'}}
+else b.el.classList.remove('walk');
+b.x=Math.max(6,Math.min(W-rw-6,b.x));
+}else if(b.state==='walk'&&!b.hover){
+b.x+=b.speed*b.dir;
+if((b.dir>0&&b.x>=W-rw-6)||(b.dir<0&&b.x<=6))b.turn();
+}
+if(b.x!==b._lx){b.el.style.transform='translateX('+b.x+'px)';b._lx=b.x}
+});
 requestAnimationFrame(roam);
 })();
-rflip.style.transform='scaleX(1)';
-setTimeout(robotSay,2600);
+bot1.flip.style.transform='scaleX(1)';bot2.flip.style.transform='scaleX(-1)';
+setTimeout(()=>bot1.say(),2600);
+setTimeout(()=>bot2.say(),4300);
 /* ---------- mini terminal typing ---------- */
 function typeTerm(el){
 const script=[['whoami','<span class="o">anuj — HPC Project Engineer @ C-DAC, Pune</span>'],['squeue --me','<span class="o">partitions AI · HPC · QUANTUM — nodes healthy</span>']];
