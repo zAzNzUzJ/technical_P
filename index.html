@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuj Marudachalam | Launch</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#071521;color:#e3f4ff;font:16px/1.5 ui-monospace,Consolas,Menlo,monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:720px;margin:0 auto;padding:48px 18px}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:0}
+.sub{color:#8fc7e8;margin:8px 0 28px}
+.term{color:#5dffa0;background:#03101a;border:1px solid #2f6b8f;border-radius:6px 6px 0 0;padding:12px 16px;min-height:50px;overflow-wrap:anywhere}
+.node{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#0e2638ee;border:1px solid #2f6b8f;border-top:0;padding:18px 16px}
+.node:hover,.node:focus-within{background:#15374f}
+.node span:first-child::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#5dffa0;margin-right:12px}
+a,button{font:inherit;color:#5ee7ff}
+.btn{display:inline-block;background:none;border:1px solid #5ee7ff;border-radius:4px;padding:7px 14px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#5ee7ff;color:#071521}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+iframe{width:100%;height:75vh;border:1px solid #2f6b8f;background:#fff;margin-top:16px}
+footer{margin-top:28px}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<h1>Anuj Marudachalam</h1>
+<p class="sub">HPC engineer. Pick a node to launch, or press 1, 2 or 3.</p>
+<div class="term">login01:~$ <span id="cmd">sinfo --nodes=3 --state=idle</span></div>
+<div class="node" data-cmd="srun open profile.html"><span>Profile portfolio</span><a class="btn" data-key="1" href="profile.html" target="_blank" rel="noopener">Open profile</a></div>
+<div class="node" data-cmd="srun enter data-center --interactive"><span>Interactive data center</span><a class="btn" data-key="2" href="anuj-m-interactive-v3.html" target="_blank" rel="noopener">Enter</a></div>
+<div class="node" data-cmd="scp login01:resume.pdf ."><span>Resume (PDF)</span><span><button class="btn" data-key="3" id="peek" aria-expanded="false">Preview</button> <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View</a> <a class="btn" href="resume.pdf" download="Anuj_Marudachalam_Resume.pdf">Download</a></span></div>
+<iframe id="pdf" title="Resume preview" hidden></iframe>
+<footer><a href="https://www.linkedin.com/in/anuj-ms/">LinkedIn</a> | <a href="https://github.com/zAzNzUzJ">GitHub</a> | <a href="mailto:aj.anujms@gmail.com">Email</a></footer>
+</main>
+<script>
+const cmd=document.getElementById('cmd'),pdf=document.getElementById('pdf'),peek=document.getElementById('peek');
+document.querySelectorAll('.node').forEach(n=>['mouseenter','focusin'].forEach(e=>n.addEventListener(e,()=>cmd.textContent=n.dataset.cmd)));
+peek.onclick=()=>{if(!pdf.src)pdf.src='resume.pdf';pdf.hidden=!pdf.hidden;peek.textContent=pdf.hidden?'Preview':'Close preview';peek.setAttribute('aria-expanded',!pdf.hidden)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const b=document.querySelector('[data-key="'+e.key+'"]');if(b)b.click()});
+const c=document.querySelector('canvas'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,G=48;
+let P=[];
+function size(){c.width=innerWidth;c.height=innerHeight;P=Array.from({length:24},()=>({x:Math.floor(Math.random()*c.width/G)*G,y:Math.floor(Math.random()*c.height/G)*G,h:Math.random()<.5}));grid()}
+function grid(){x.fillStyle='#071521';x.fillRect(0,0,c.width,c.height);x.fillStyle='#1d4a66';for(let i=0;i<c.width;i+=G)for(let j=0;j<c.height;j+=G)x.fillRect(i-1,j-1,3,3)}
+function tick(){x.fillStyle='rgba(7,21,33,.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2b8fb0';
+for(const p of P){p.h?p.x=(p.x+2)%c.width:p.y=(p.y+2)%c.height;if((p.h?p.x:p.y)%G==0&&Math.random()<.25)p.h=!p.h;x.fillRect(p.x-1,p.y-1,3,3)}
+requestAnimationFrame(tick)}
+addEventListener('resize',size);size();if(!still)tick();
+</script>
+</body>
+</html>
